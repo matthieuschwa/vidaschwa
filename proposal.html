@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une question importante ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .photo-frame {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid #ff6b9d;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .buttons-container {
+            margin-top: 40px;
+            position: relative;
+            min-height: 120px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #yesBtn {
+            background: #ff6b9d;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+            margin-right: 20px;
+        }
+
+        #yesBtn:hover {
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #ddd;
+            color: #666;
+            position: absolute;
+            left: calc(50% + 80px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .photo-frame {
+                width: 200px;
+                height: 200px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+
+            .buttons-container {
+                min-height: 100px;
+            }
+        }
+
+        .celebration {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .celebration h2 {
+            color: #ff6b9d;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            color: #333;
+            font-size: 24px;
+            line-height: 1.6;
+        }
+
+        .hearts {
+            font-size: 60px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="question">
+            <div class="photo-frame">
+                <img src="photo.png" alt="Notre photo" id="couplePhoto">
+            </div>
+            <h1>Would you like to become<br>Madame Schwartz?</h1>
+            <div class="buttons-container">
+                <button id="yesBtn">Yes ❤️</button>
+                <button id="noBtn">No.</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="celebration hidden">
+            <div class="hearts">❤️💕💖</div>
+            <h2>Hi Mme Schwartzzzzz !!!!!!!!</h2>
+            <p>I love you ❤️</p>
+            <div class="hearts">💕❤️💖</div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const celebration = document.getElementById('celebration');
+        const container = document.querySelector('.buttons-container');
+
+        // Fonction pour positionner le bouton "No" à un endroit aléatoire
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Augmenter la distance à chaque tentative
+            const distance = 80 + (noClickCount * 60); // Plus on essaie, plus ça s'éloigne
+            const maxY = 40 + (noClickCount * 30);
+            
+            // Générer des positions aléatoires de plus en plus éloignées
+            const randomX = (Math.random() - 0.5) * distance * 2;
+            const randomY = (Math.random() - 0.5) * maxY * 2;
+            
+            noBtn.style.left = `calc(50% + ${randomX}px)`;
+            noBtn.style.top = `calc(50% + ${randomY}px)`;
+            noBtn.style.transform = 'translate(-50%, -50%)';
+        }
+
+        // Fonction pour gérer la tentative d'appui sur "No"
+        function handleNoAttempt(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            noClickCount++;
+            
+            if (noClickCount >= 4) {
+                noBtn.classList.add('hidden');
+            } else {
+                moveNoButton();
+            }
+        }
+
+        // Événements pour desktop
+        noBtn.addEventListener('mouseenter', handleNoAttempt);
+        
+        // Événements pour mobile
+        noBtn.addEventListener('touchstart', handleNoAttempt);
+        
+        // Événement click en backup
+        noBtn.addEventListener('click', handleNoAttempt);
+
+        // Clic sur "Yes"
+        yesBtn.addEventListener('click', () => {
+            question.classList.add('hidden');
+            celebration.classList.remove('hidden');
+            celebration.style.display = 'block';
+            
+            // Confettis effect
+            createConfetti();
+        });
+
+        // Fonction pour créer un effet de confettis
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#667eea', '#764ba2', '#ffd700', '#ff69b4'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    const fall = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 3000 + Math.random() * 2000,
+                        easing: 'cubic-bezier(.25,.46,.45,.94)'
+                    });
+                    
+                    fall.onfinish = () => confetti.remove();
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
